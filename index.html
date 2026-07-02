@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia Arena — 3-Team Knowledge Showdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated background layer -->
+<div class="bg-fx" aria-hidden="true">
+  <div class="beam beam-1"></div>
+  <div class="beam beam-2"></div>
+  <div class="beam beam-3"></div>
+  <div class="grid-floor"></div>
+</div>
+
+<!-- ============ LOADING SCREEN ============ -->
+<section id="loading-screen" class="screen loading-screen" aria-live="polite">
+  <div class="loader-core">
+    <div class="loader-ring"></div>
+    <div class="loader-ring loader-ring-2"></div>
+    <i class="fa-solid fa-bolt loader-icon"></i>
+  </div>
+  <h1 class="loader-title">TRIVIA <span>ARENA</span></h1>
+  <p class="loader-sub">Warming up the stage lights…</p>
+</section>
+
+<!-- ============ START SCREEN ============ -->
+<section id="start-screen" class="screen start-screen hidden">
+  <div class="start-content glass-panel">
+    <p class="eyebrow"><i class="fa-solid fa-satellite-dish"></i> Live Knowledge Showdown</p>
+    <h1 class="show-title">TRIVIA <span class="accent-text">ARENA</span></h1>
+    <p class="show-tagline">Three teams. Five categories. One champion podium.</p>
+
+    <div class="team-setup" id="team-setup">
+      <div class="team-input-card team-1">
+        <div class="team-avatar"><i class="fa-solid fa-users"></i></div>
+        <label for="team1-name">Team 1</label>
+        <input type="text" id="team1-name" maxlength="16" placeholder="The Falcons" value="Team Falcons">
+      </div>
+      <div class="team-input-card team-2">
+        <div class="team-avatar"><i class="fa-solid fa-users"></i></div>
+        <label for="team2-name">Team 2</label>
+        <input type="text" id="team2-name" maxlength="16" placeholder="The Titans" value="Team Titans">
+      </div>
+      <div class="team-input-card team-3">
+        <div class="team-avatar"><i class="fa-solid fa-users"></i></div>
+        <label for="team3-name">Team 3</label>
+        <input type="text" id="team3-name" maxlength="16" placeholder="The Comets" value="Team Comets">
+      </div>
+    </div>
+
+    <div class="category-preview">
+      <span class="cat-chip cat-geography"><i class="fa-solid fa-earth-americas"></i> Geography</span>
+      <span class="cat-chip cat-history"><i class="fa-solid fa-scroll"></i> History</span>
+      <span class="cat-chip cat-science"><i class="fa-solid fa-flask"></i> Science</span>
+      <span class="cat-chip cat-sports"><i class="fa-solid fa-futbol"></i> Sports</span>
+      <span class="cat-chip cat-literature"><i class="fa-solid fa-book-open"></i> Literature</span>
+    </div>
+
+    <button id="start-btn" class="btn btn-primary btn-xl ripple">
+      <i class="fa-solid fa-play"></i> Start The Show
+    </button>
+
+    <div class="resume-banner hidden" id="resume-banner">
+      <p><i class="fa-solid fa-clock-rotate-left"></i> A saved game was found.</p>
+      <div class="resume-actions">
+        <button id="resume-btn" class="btn btn-ghost">Resume Game</button>
+        <button id="discard-btn" class="btn btn-ghost btn-danger">Discard</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ SCREEN ============ -->
+<section id="quiz-screen" class="screen quiz-screen hidden">
+
+  <!-- Scoreboard -->
+  <header class="scoreboard" id="scoreboard">
+    <div class="score-card" data-team="0">
+      <div class="score-card-top">
+        <span class="team-dot"></span>
+        <span class="score-name" id="sb-name-0">Team 1</span>
+        <i class="fa-solid fa-hat-wizard joker-icon" id="sb-joker-0" title="Joker available"></i>
+      </div>
+      <div class="score-value" id="sb-score-0">0</div>
+      <div class="turn-flag" id="sb-turn-0"><i class="fa-solid fa-microphone"></i> On Stage</div>
+    </div>
+    <div class="score-card" data-team="1">
+      <div class="score-card-top">
+        <span class="team-dot"></span>
+        <span class="score-name" id="sb-name-1">Team 2</span>
+        <i class="fa-solid fa-hat-wizard joker-icon" id="sb-joker-1" title="Joker available"></i>
+      </div>
+      <div class="score-value" id="sb-score-1">0</div>
+      <div class="turn-flag" id="sb-turn-1"><i class="fa-solid fa-microphone"></i> On Stage</div>
+    </div>
+    <div class="score-card" data-team="2">
+      <div class="score-card-top">
+        <span class="team-dot"></span>
+        <span class="score-name" id="sb-name-2">Team 3</span>
+        <i class="fa-solid fa-hat-wizard joker-icon" id="sb-joker-2" title="Joker available"></i>
+      </div>
+      <div class="score-value" id="sb-score-2">0</div>
+      <div class="turn-flag" id="sb-turn-2"><i class="fa-solid fa-microphone"></i> On Stage</div>
+    </div>
+  </header>
+
+  <div class="quiz-body">
+    <div class="quiz-meta-row">
+      <div class="current-team-banner" id="current-team-banner">
+        <i class="fa-solid fa-microphone-lines"></i>
+        <span id="current-team-name">Team 1</span>'s Turn
+      </div>
+      <div class="q-counter">
+        <span id="q-index">1</span> / <span id="q-total">10</span>
+        <span class="q-counter-label">Remaining: <b id="q-remaining">30</b></span>
+      </div>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="timer-wrap">
+      <svg class="timer-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="timer-ring-bg" cx="50" cy="50" r="45"></circle>
+        <circle class="timer-ring-fg" id="timer-ring-fg" cx="50" cy="50" r="45"></circle>
+      </svg>
+      <div class="timer-value" id="timer-value">30</div>
+    </div>
+
+    <div class="question-card glass-panel" id="question-card">
+      <div class="question-top">
+        <span class="cat-badge" id="cat-badge"><i class="fa-solid fa-earth-americas" id="cat-badge-icon"></i> <span id="cat-badge-text">Geography</span></span>
+        <button id="joker-btn" class="btn btn-joker ripple">
+          <i class="fa-solid fa-hat-wizard"></i> Use Joker <span class="joker-pts">(x2 points)</span>
+        </button>
+      </div>
+      <h2 class="question-text" id="question-text">Question text goes here?</h2>
+
+      <div class="answers-grid" id="answers-grid">
+        <!-- answer cards injected by JS -->
+      </div>
+
+      <div class="quiz-actions">
+        <button id="submit-btn" class="btn btn-primary ripple" disabled>
+          <i class="fa-solid fa-check"></i> Submit Answer
+        </button>
+        <button id="next-btn" class="btn btn-secondary ripple hidden">
+          <i class="fa-solid fa-arrow-right"></i> Next Question
+        </button>
+        <button id="restart-btn" class="btn btn-ghost btn-danger ripple">
+          <i class="fa-solid fa-rotate-left"></i> Restart Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="joker-flash" id="joker-flash" aria-hidden="true">
+    <i class="fa-solid fa-hat-wizard"></i>
+    <span>JOKER ACTIVATED!</span>
+  </div>
+</section>
+
+<!-- ============ WINNER SCREEN ============ -->
+<section id="winner-screen" class="screen winner-screen hidden">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="winner-content">
+    <p class="eyebrow"><i class="fa-solid fa-champagne-glasses"></i> Game Over</p>
+    <h1 class="show-title">FINAL <span class="accent-text">RESULTS</span></h1>
+
+    <div class="podium" id="podium">
+      <div class="podium-place place-2" id="place-2">
+        <div class="podium-medal">🥈</div>
+        <div class="podium-team-name" id="p2-name">—</div>
+        <div class="podium-team-score" id="p2-score">0</div>
+        <div class="podium-block block-2"></div>
+      </div>
+      <div class="podium-place place-1" id="place-1">
+        <div class="podium-medal">🥇</div>
+        <div class="podium-team-name" id="p1-name">—</div>
+        <div class="podium-team-score" id="p1-score">0</div>
+        <div class="podium-block block-1"></div>
+      </div>
+      <div class="podium-place place-3" id="place-3">
+        <div class="podium-medal">🥉</div>
+        <div class="podium-team-name" id="p3-name">—</div>
+        <div class="podium-team-score" id="p3-score">0</div>
+        <div class="podium-block block-3"></div>
+      </div>
+    </div>
+
+    <button id="play-again-btn" class="btn btn-primary btn-xl ripple">
+      <i class="fa-solid fa-rotate-right"></i> Play Again
+    </button>
+  </div>
+</section>
+
+<div id="sr-announcer" class="sr-only" aria-live="assertive"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
